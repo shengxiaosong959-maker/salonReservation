@@ -1,0 +1,134 @@
+.container {
+  display: flex;
+  gap: 16px; /* 要素同士の間隔 */
+  justify-content: center; /* 横方向の揃え方（flex-start / center / flex-end / space-between など） */
+  align-items: center; /* 縦方向の揃え方 */
+  flex-wrap: wrap; /* 入りきらないときに折り返す */
+}
+
+input,
+select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+
+  border: 1px solid #ccc;
+  border-radius: 12px;
+
+  background-color: white;
+  font-size: 14px;
+  color: #222;
+}
+
+.btn-square {
+  display: inline-block;
+  padding: 0.5em 1em;
+  text-decoration: none;
+  background: #668ad8;/*ボタン色*/
+  color: #FFF;
+  border-bottom: solid 4px #627295;
+  border-radius: 3px;
+}
+.btn-square:active {
+  /*ボタンを押したとき*/
+  transform: translateY(4px);/*下に動く*/
+  border-bottom: none;/*線を消す*/
+}
+
+.salon-setting {
+  width: 90%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+/* ページ説明 */
+.page-description {
+  text-align: center;
+  color: #718078;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* 各項目 */
+.setting-item {
+  margin-bottom: 28px;
+}
+
+/* 項目名 */
+.setting-item h2 {
+  font-size: 19px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+/* 入力欄 */
+.setting-item input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* ベッド数 */
+.bed-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.bed-container span {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* 営業時間 */
+.time-container {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.time-container > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-container label {
+  font-size: 15px;
+}
+
+/* メッセージ */
+.setting-message {
+  text-align: center;
+  color: #d9534f;
+  margin: 10px 0;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  .salon-setting {
+    width: 95%;
+  }
+
+  .setting-item {
+    margin-bottom: 24px;
+  }
+
+  .time-container {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .time-container > div {
+    gap: 6px;
+  }
+
+  .time-container label {
+    font-size: 13px;
+  }
+}

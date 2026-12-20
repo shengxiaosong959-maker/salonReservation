@@ -1,0 +1,116 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.popup-content {
+  background-color: white;
+
+  width: 90%;
+  max-width: 600px;
+
+  padding: 20px;
+  border-radius: 10px;
+
+  display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.popup-content label {
+    display: block;
+    margin-top: 10px;
+}
+
+.popup-content input,
+.popup-content select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.time-start-end {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.close-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.btn--orange,
+a.btn--orange {
+  color: #fff;
+  background-color: #eb6100;
+}
+.btn--orange:hover,
+a.btn--orange:hover {
+  color: #fff;
+  background: #f56500;
+}
+
+a.btn--radius {
+   border-radius: 100vh;
+}
+
+.btn--blue,
+a.btn--blue {
+  color: #fff;
+  background-color: #007bc2;
+}
+.btn--blue:hover,
+a.btn--blue:hover {
+  color: #fff;
+  background: #007bc2;
+}
+
+.btn--white,
+a.btn--white {
+  color: #fff;
+  background-color: #ffffff;
+}
+.btn--white:hover,
+a.btn--white:hover {
+  color: #fff;
+  background: #ffffff;
+}
+
+input,
+select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+
+  border: 1px solid #ccc;
+  border-radius: 12px;
+
+  background-color: white;
+  font-size: 14px;
+  color: #222;
+}

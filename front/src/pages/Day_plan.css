@@ -1,0 +1,93 @@
+.day-plan-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.time-table {
+  width: 100%;
+  min-width: 650px;
+}
+
+.reservation-area {
+  position: relative;
+  height: 65px;
+  min-width: 650px;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+}
+
+.reservation-block {
+  position: absolute;
+  top: 10px;
+  height: 40px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.time-header {
+  display: grid;
+  grid-template-columns: repeat(var(--time-count), minmax(0, 1fr)) 0;
+  gap: 0;
+}
+
+.time-header p {
+  margin: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.popup-content {
+    position: relative;
+}
+
+.close-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.btn--orange,
+a.btn--orange {
+  color: #fff;
+  background-color: #eb6100;
+}
+.btn--orange:hover,
+a.btn--orange:hover {
+  color: #fff;
+  background: #f56500;
+}
+
+a.btn--radius {
+   border-radius: 100vh;
+}
+
+.btn--blue,
+a.btn--blue {
+  color: #fff;
+  background-color: #007bc2;
+}
+.btn--blue:hover,
+a.btn--blue:hover {
+  color: #fff;
+  background: #007bc2;
+}
