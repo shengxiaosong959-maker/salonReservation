@@ -20,8 +20,9 @@ function Calendar() {
     const fetchEmployee = async () => {
         if (!employee) return;
 
+        const API_URL = import.meta.env.VITE_API_URL;
         const response = await fetch(
-            `http://localhost:3000/api/users/reEmployee?employeeId=${encodeURIComponent(employee.id)}`
+            `${API_URL}/api/users/reEmployee?employeeId=${encodeURIComponent(employee.id)}`
         );
 
         const result = await response.json();
@@ -49,8 +50,9 @@ function Calendar() {
             endDate
         });
 
+        const API_URL = import.meta.env.VITE_API_URL;
         const response = await fetch(
-            `http://localhost:3000/api/reservations/Calendar?${params}`
+            `${API_URL}/api/reservations/Calendar?${params}`
         );
 
         const result = await response.json();

@@ -3,9 +3,9 @@ export const getReservationData = async <T>(
   endpoint: string,
   salonId: string
 ): Promise<T> => {
-
+  const API_URL = import.meta.env.VITE_API_URL;
   const response = await fetch(
-    `http://localhost:3000/api/reservations/${endpoint}?salonId=${salonId}`,
+    `${API_URL}/api/reservations/${endpoint}?salonId=${salonId}`,
     {
       method: 'GET'
     }

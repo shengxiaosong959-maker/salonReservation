@@ -97,8 +97,9 @@ function NewReservation({ date, employee , onClose , onRefresh }: newReservation
 
         try {
             // Backendへ送信
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                'http://localhost:3000/api/reservations/Calendar',
+                `${API_URL}/api/reservations/Calendar`,
                 {
                     method: 'POST',
                     headers: {

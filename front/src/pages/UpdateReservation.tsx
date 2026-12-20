@@ -98,8 +98,9 @@ function UpdateReservation({ reservation, employee , onClose , onRefresh }: Prop
 
         try {
             // Backendへ送信
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                `http://localhost:3000/api/reservations/Calendar/${reservation.id}`,
+                `${API_URL}/api/reservations/Calendar/${reservation.id}`,
                 {
                     method: 'PUT',
                     headers: {
@@ -140,8 +141,9 @@ function UpdateReservation({ reservation, employee , onClose , onRefresh }: Prop
 
         try {
             // Backendへ送信
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                `http://localhost:3000/api/reservations/Calendar/${reservation.id}`,
+                `${API_URL}/api/reservations/Calendar/${reservation.id}`,
                 {
                     method: 'DELETE',
                     headers: {

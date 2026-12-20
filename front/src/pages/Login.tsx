@@ -24,8 +24,9 @@ function Login() {
 
     try {
       // Backendへ送信
+      const API_URL = import.meta.env.VITE_API_URL;
       const response = await fetch(
-        'http://localhost:3000/api/Login',
+        `${API_URL}/api/Login`,
         {
           method: 'POST',
           headers: {

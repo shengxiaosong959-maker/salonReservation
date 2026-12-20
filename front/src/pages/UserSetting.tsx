@@ -44,8 +44,9 @@ function UserSetting() {
         const fetchUserSetting = async () => {
 
             try {
+                const API_URL = import.meta.env.VITE_API_URL;
                 const response = await fetch(
-                    `http://localhost:3000/api/users/UserSetting?employeeId=${employee.id}&salonId=${employee.salonId}`
+                    `${API_URL}/api/users/UserSetting?employeeId=${employee.id}&salonId=${employee.salonId}`
                 );
 
                 const result = await response.json();
@@ -85,8 +86,9 @@ function UserSetting() {
         }
 
         try {
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                'http://localhost:3000/api/users/UserSetting/Employee',
+                `${API_URL}/api/users/UserSetting/Employee`,
                 {
                     method: 'PUT',
                     headers: {
@@ -136,8 +138,9 @@ function UserSetting() {
         }
 
         try {
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                `http://localhost:3000/api/users/UserSetting/User?employeeId=${employee.id}`,
+                `${API_URL}/api/users/UserSetting/User?employeeId=${employee.id}`,
                 {
                     method: 'PUT',
                     headers: {

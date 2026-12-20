@@ -27,8 +27,9 @@ function SalonSetting(){
         const fetchUserSetting = async () => {
 
             try {
+                const API_URL = import.meta.env.VITE_API_URL;
                 const response = await fetch(
-                    `http://localhost:3000/api/users/UpdateSalonInfo/${employee.salonId}`
+                    `${API_URL}/api/users/UpdateSalonInfo/${employee.salonId}`
                 );
 
                 const result = await response.json();
@@ -88,8 +89,9 @@ function SalonSetting(){
 
         try {
             // Backendへ送信
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                `http://localhost:3000/api/users/UpdateSalonInfo`,
+                `${API_URL}/api/users/UpdateSalonInfo`,
                 {
                     method: 'PUT',
                     headers: {

@@ -48,8 +48,9 @@ function DeleteEmployee(){
         }
 
         try {
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                `http://localhost:3000/api/users/AddNewEmployee/${staffId}`,
+                `${API_URL}/api/users/AddNewEmployee/${staffId}`,
                 {
                     method: 'PUT',
                     headers: {

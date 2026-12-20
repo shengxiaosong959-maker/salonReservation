@@ -39,8 +39,9 @@ function AddEmployee() {
         const fetchUserSetting = async () => {
 
             try {
+                const API_URL = import.meta.env.VITE_API_URL;
                 const response = await fetch(
-                    `http://localhost:3000/api/users/AddEmployee?salonId=${encodeURIComponent(employee.salonId)}`
+                    `${API_URL}/api/users/AddEmployee?salonId=${encodeURIComponent(employee.salonId)}`
                 );
 
                 const result = await response.json();
@@ -79,8 +80,9 @@ function AddEmployee() {
         }
 
         try {
+            const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(
-                `http://localhost:3000/api/users/AddNewEmployee`,
+                 `${API_URL}/api/users/AddNewEmployee`,
                 {
                     method: 'PUT',
                     headers: {
