@@ -152,3 +152,9 @@
     padding: 5px 8px;
   }
 }
+
+@media screen and (max-width: 600px) {
+  .header {
+    background-color: red !important;
+  }
+}
