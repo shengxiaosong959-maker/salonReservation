@@ -15,27 +15,28 @@ import ErrorPage from './pages/ErrorPage';
 
 
 function App() {
-
-
   return (
     <Routes>
-      {/* ログイン画面はヘッダーなし */}
+      {/* ログイン画面 */}
       <Route path="/" element={<Login />} />
 
-      {/* ここから下は共通ヘッダーあり */}
+      {/* エラー画面：ヘッダーなし */}
+      <Route path="/ErrorPage" element={<ErrorPage />} />
+
+      {/* 共通ヘッダーあり */}
       <Route element={<MainLayout />}>
-        <Route path="/" element={<Login />} />
         <Route path="/calendar" element={<Calendar />} />
         <Route path="/Setting" element={<Setting />} />
-        <Route path="/UserSetting" element={<UserSetting/>} />
-        <Route path="/AddEmployee" element={<AddEmployee/>} />
-        <Route path="/DeleteEmployee" element={<DeleteEmployee/>} />
-        <Route path="/SalonSetting" element={<SalonSetting/>} />
-        <Route path="/ErrorPage" element={<ErrorPage/>} />
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="/UserSetting" element={<UserSetting />} />
+        <Route path="/AddEmployee" element={<AddEmployee />} />
+        <Route path="/DeleteEmployee" element={<DeleteEmployee />} />
+        <Route path="/SalonSetting" element={<SalonSetting />} />
       </Route>
+
+      {/* 存在しないURL */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-  )
+  );
 }
 
 export default App;
