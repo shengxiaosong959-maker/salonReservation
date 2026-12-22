@@ -95,44 +95,55 @@
   }
 }
 
-/* スマホ */
+/* スマホ用 */
 @media screen and (max-width: 600px) {
+
   .header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-  }
+    gap: 8px 10px;
 
-  /* ロゴ */
-  .header-logo img {
-    height: 30px;
-    width: auto;
-  }
-
-  /* ナビゲーション */
-  .header-nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .header-nav a {
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  /* 店舗・ユーザー情報 */
-  .header-user {
-    flex-basis: 100%;
     width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px 10px;
+    box-sizing: border-box;
+  }
+
+  /* ロゴ：左上 */
+  .header-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .header-logo img {
+    height: 34px;
+    width: auto;
+    max-width: 75px;
+    object-fit: contain;
+  }
+
+  /* 店舗・従業員情報：右上 */
+  .header-user {
+    grid-column: 2;
+    grid-row: 1;
+
     display: flex;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+    position: static;
+  }
+
+  .header-user span {
     font-size: 12px;
   }
 
@@ -140,38 +151,31 @@
   .header-user .container {
     display: flex;
     align-items: center;
-    gap: 10px;
-  }
-
-  .header-user span {
-    font-size: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .header-user button {
     font-size: 12px;
     padding: 5px 8px;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .header {
-    height: auto;
-    min-height: 0;
-    position: relative;
-    align-content: flex-start;
+    white-space: nowrap;
   }
 
-  .header-user {
-    position: static;
-    flex: 0 0 100%;
-    width: 100%;
-    box-sizing: border-box;
+  /* ナビゲーション：2段目中央 */
+  .header-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
     display: flex;
-    flex-direction: row;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
+    gap: 20px;
+
+    width: 100%;
+  }
+
+  .header-nav a {
+    font-size: 14px;
+    white-space: nowrap;
   }
 }
