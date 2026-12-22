@@ -1,6 +1,19 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import argon2 from 'argon2';
-import { pool } from '../db/pool.js';
+
+// 最初に本番環境の設定を読み込む
+dotenv.config({
+  path: '.env.production',
+  override: true
+});
+
+// 環境変数を読み込んだ後にDB接続を作成する
+const { pool } = await import('../db/pool.js');
+
+console.log(
+  '接続先DB:',
+  new URL(process.env.DATABASE_URL!).hostname
+);
 
 const createInitialUser = async () => {
   const client = await pool.connect();
@@ -122,9 +135,13 @@ const createInitialUser = async () => {
       [userId]
     );
 
-  } else {
+   } else {
     console.log('初期従業員情報を登録しました');
   }
+
+  // トランザクションを確定する
+  await client.query('COMMIT');
+  console.log('データベースへの登録を確定しました');
 
   } catch (error) {
     await client.query('ROLLBACK');
